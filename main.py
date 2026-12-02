@@ -12,30 +12,59 @@ def draw_letter(t, letter):
     t.setx(t.xcor() + (font_width * 0.6))
     t.sety(t.ycor() + (font_height * 0.8))
 
+
+# Helper: a short horizontal bond line, ending one letter-pitch to the right
+def draw_bond(t):
+    t.penup()
+    t.setx(t.xcor() + font_width * 0.7)
+    t.pendown()
+    t.setx(t.xcor() + font_width * 0.6)
+    t.penup()
+    t.setx(t.xcor() + font_width * 0.7)
+
+
 # Exercise 1
 def draw_carbon(t):
     """Draws a single CH₂ group (Carbon with 2 Hydrogens)"""
-
-    # Below we are simply calling draw_letter to draw the letters C and H
-    # You will need to modify this function to draw the CH₂ group correctly.
+    t.penup()
     draw_letter(t, 'C')
+
+    # bond line up, then H above
+    t.sety(t.ycor() + font_height * 0.6)
+    t.pendown()
+    t.sety(t.ycor() + font_height * 0.4)
+    t.penup()
+    t.sety(t.ycor() + font_height * 0.5)
     draw_letter(t, 'H')
+    t.sety(t.ycor() - font_height * 1.5)
+
+    # bond line down, then H below
+    t.sety(t.ycor() - font_height * 0.6)
+    t.pendown()
+    t.sety(t.ycor() - font_height * 0.4)
+    t.penup()
+    t.sety(t.ycor() - font_height * 0.5)
     draw_letter(t, 'H')
-    
+    t.sety(t.ycor() + font_height * 1.5)
+
 
 # Exercise 2
 def draw_carbons(t, num_carbons):
     """Draws a straight line of CH₂ groups (without extra Hs at ends)"""
-    # pass simply does nothing, you will need to replace it with your code.
-    pass
+    for i in range(num_carbons):
+        draw_carbon(t)
+        draw_bond(t)
 
 
 # Exercise 3
 def draw_carbon_chain(t, num_carbons):
-    """Draws full CH₃–(CH₂)_n–CH₃ style carbon chain"""    
-    # pass simply does nothing, you will need to replace it with your code.
-    pass
-    
+    """Draws full CH₃–(CH₂)_n–CH₃ style carbon chain"""
+    t.penup()
+    draw_letter(t, 'H')
+    draw_bond(t)
+    draw_carbons(t, num_carbons)
+    draw_letter(t, 'H')
+
 
 ######
 ## Instructor UI code.  DO NOT MODIFY 
@@ -47,9 +76,7 @@ def run_drawing(draw_func, *args):
     screen = turtle.Screen()
     screen.title("Carbon Chain Drawer")
     t = turtle.Turtle()
-    
     draw_func(t, *args)
-    
     print("The output is saved to output.gif")
     screen.exitonclick()
 
@@ -59,7 +86,6 @@ def main_cli():
     print("1. Draw CH₂")
     print("2. Draw (CH₂)n")
     print("3. Draw Full Chain")            
-    
     choice = input("Select an option (1-3): ").strip()
 
     if choice == "1":
